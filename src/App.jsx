@@ -286,7 +286,7 @@ function Home() {
   : "I design and develop websites, web applications and management software adapted to business needs.",
 
     collaborations: {
-    number: "5",
+    number: "6",
     title: fr ? "Entreprises accompagnées" : "Businesses supported",
     subtitle: fr
     ? "Collaborations réalisées en freelance"
@@ -306,22 +306,22 @@ function Home() {
         icon: "message",
         title: fr ? "Écoute et compréhension" : "Listening and understanding",
         text: fr
-          ? "Je prends le temps de comprendre votre activité, vos besoins et vos objectifs avant de proposer une solution."
+          ? "Je prends le temps de comprendre votre activité, vos besoins, vos contraintes et vos objectifs afin de vous proposer une solution adaptée, efficace et réellement utile à votre projet."
           : "I take time to understand your business, needs and goals before proposing a solution.",
       },
       {
   icon: "code",
   title: fr ? "Développement moderne" : "Modern development",
   text: fr
-    ? "Des solutions conçues avec des technologies modernes : React, JavaScript, HTML5, CSS3, Node.js, Express.js, Supabase, PostgreSQL, Git, GitHub, Vite, Firebase et Electron."
-    : "Solutions built with modern technologies: React, JavaScript, HTML5, CSS3, Node.js, Express.js, Supabase, PostgreSQL, Git, GitHub, Vite, Firebase and Electron.",
+    ? "Des solutions conçues avec des technologies modernes : React, JavaScript, HTML5, CSS3, Node.js, Express.js, Supabase, PostgreSQL, Git, GitHub, Vite, Firebase, Electron et bien d'autres."
+    : "Solutions built with modern technologies: React, JavaScript, HTML5, CSS3, Node.js, Express.js, Supabase, PostgreSQL, Git, GitHub, Vite, Firebase, Electron and many more.",
 },
       {
         icon: "shield",
         title: fr ? "Qualité et suivi" : "Quality and follow-up",
         text: fr
-          ? "Une attention portée à la fiabilité, à la clarté du code et au suivi après la livraison."
-          : "A focus on reliability, clear code and follow-up after delivery.",
+          ? "Une attention portée à la fiabilité, à la clarté du code, à la sécurité, aux tests et au suivi après la livraison pour garantir des solutions durables et performantes."
+          : "A focus on reliability, code clarity, security, testing and post-delivery support to ensure durable and high-performing solutions.",
       },
     ],
   };
@@ -361,6 +361,7 @@ function Home() {
         <span title="Côte d'Ivoire">🇨🇮 × 3</span>
         <span title="Bénin">🇧🇯 × 1</span>
         <span title="Sénégal">🇸🇳 × 1</span>
+        <span title="Burkina Faso">🇧🇫 × 1</span>
       </div>
       </div>
       </div>
@@ -413,9 +414,17 @@ function Home() {
               />
               </div>
               <p className="visual-label">FULL-STACK DEVELOPER</p>
-              <h3>React · JavaScript · HTML5 · CSS3</h3>
-              <h3>Node.js · Express.js · Supabase · PostgreSQL</h3>
-              <h3>Git · GitHub · Vite · Firebase · Electron</h3>
+              <div className="hero-tech-stack">
+                {[
+                  "React", "JavaScript", "HTML5", "CSS3",
+                  "Node.js", "Express.js", "Supabase", "PostgreSQL",
+                  "Git", "GitHub", "Vite", "Firebase", "Electron",
+                  "TypeScript", "PHP", "Python", "Java", "Go",
+                  "Rust", "Ruby", "Kotlin", "Dart", "Flutter"
+                ].map((tech) => (
+                  <span key={tech}>{tech}</span>
+                ))}
+              </div>
               <div className="visual-line" />
               <p>
                 {fr
@@ -508,14 +517,15 @@ function About() {
           <h2>{fr ? "Mon domaine" : "My field"}</h2>
           <p>
           {fr
-          ? "Je développe des sites web, des applications web et des logiciels de gestion sur mesure pour aider les entreprises à digitaliser leurs activités, simplifier leur gestion et gagner en efficacité."
-          : "I develop websites, web applications and custom management software to help businesses digitize their activities, simplify management and improve efficiency."}
+          ? "Je développe des sites web, des applications web et mobiles, des logiciels de bureau et des plateformes sur mesure pour aider les entreprises et les porteurs de projets à concrétiser leurs idées."
+          : "I develop websites, web and mobile applications, desktop software and custom platforms to help businesses and project owners bring their ideas to life."}
          </p>
         </div>
 
         <div className="about-card">
           <span className="icon-circle"><Icon name="layers" /></span>
           <h2>{fr ? "Ma méthode de travail" : "My working method"}</h2>
+
           <ul className="check-list">
             {points.map((point) => (
               <li key={point}>
@@ -527,21 +537,84 @@ function About() {
         </div>
       </div>
 
-       <div className="tech-stack">
-       <span>React</span>
-       <span>JavaScript</span>
-      <span>HTML5</span>
-      <span>CSS3</span>
-      <span>Node.js</span>
-      <span>Express.js</span>
-      <span>Supabase</span>
-      <span>PostgreSQL</span>
-      <span>Git</span>
-      <span>GitHub</span>
-      <span>Vite</span>
-     <span>Firebase</span>
-     <span>Electron</span>
-     </div>
+      <div className="technology-groups">
+
+        <section className="tech-section">
+          <h3 className="tech-section-title">
+            {fr ? "Technologies utilisées" : "Technologies used"}
+          </h3>
+
+          <div className="tech-category-grid">
+            <div className="tech-category">
+              <h4>{fr ? "Développement web" : "Web development"}</h4>
+              <div className="tech-stack">
+                <span>React</span>
+                <span>JavaScript</span>
+                <span>HTML5</span>
+                <span>CSS3</span>
+              </div>
+            </div>
+
+            <div className="tech-category">
+              <h4>{fr ? "Backend et bases de données" : "Backend and databases"}</h4>
+              <div className="tech-stack">
+                <span>Node.js</span>
+                <span>Express.js</span>
+                <span>Supabase</span>
+                <span>PostgreSQL</span>
+                <span>Firebase</span>
+              </div>
+            </div>
+
+            <div className="tech-category">
+              <h4>{fr ? "Applications et outils" : "Applications and tools"}</h4>
+              <div className="tech-stack">
+                <span>Electron</span>
+                <span>Git</span>
+                <span>GitHub</span>
+                <span>Vite</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="tech-section tech-section-secondary">
+          <h3 className="tech-section-title">
+            {fr ? "Technologies complémentaires selon les besoins du projet" : "Additional technologies depending on project requirements"}
+          </h3>
+
+          <div className="tech-category-grid">
+            <div className="tech-category">
+              <h4>{fr ? "Développement web" : "Web development"}</h4>
+              <div className="tech-stack">
+                <span>TypeScript</span>
+                <span>PHP</span>
+              </div>
+            </div>
+
+            <div className="tech-category">
+              <h4>{fr ? "Backend et programmation" : "Backend and programming"}</h4>
+              <div className="tech-stack">
+                <span>Python</span>
+                <span>Java</span>
+                <span>Go</span>
+                <span>Rust</span>
+                <span>Ruby</span>
+              </div>
+            </div>
+
+            <div className="tech-category">
+              <h4>{fr ? "Développement mobile" : "Mobile development"}</h4>
+              <div className="tech-stack">
+                <span>Kotlin</span>
+                <span>Dart</span>
+                <span>Flutter</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
 
       <p className="confidentiality-note">
         {fr
@@ -555,95 +628,119 @@ function About() {
 function getServices(fr) {
   return [
     {
-  icon: "settings",
-  title: fr ? "Logiciels de gestion sur mesure" : "Custom management software",
-  text: fr
-    ? "Je conçois des logiciels de gestion adaptés aux réalités de votre entreprise pour centraliser vos opérations, simplifier le travail quotidien et mieux suivre votre activité."
-    : "I develop management software tailored to your business needs to centralize operations, simplify daily work and improve business tracking.",
-  details: fr
-    ? [
-        "Gestion des stocks et inventaires",
-        "Gestion des ventes et facturation",
-        "Suivi des paiements et de la caisse",
-        "Gestion des mouvements de stock",
-        "Tableaux de bord et rapports d'activité",
-        "Gestion des utilisateurs et des accès",
-        "Analyse et conception personnalisée",
-        "Tests, installation et accompagnement"
-      ]
-    : [
-        "Stock and inventory management",
-        "Sales and invoicing management",
-        "Payment and cash management",
-        "Stock movement management",
-        "Dashboards and business reports",
-        "User and access management",
-        "Analysis and custom design",
-        "Testing, installation and support"
-      ],
-      },
-      {
-       icon: "globe",
-       title: fr ? "Sites web et applications web" : "Websites and web applications",
-       text: fr
-    ? "Je conçois des sites web et des applications modernes, rapides et adaptés aux mobiles pour présenter votre activité, développer votre présence en ligne et proposer des services numériques à vos utilisateurs."
-    : "I build modern, fast and mobile-friendly websites and web applications to showcase your business, strengthen your online presence and provide digital services to your users.",
-        details: fr
-     ? [
-        "Sites vitrines professionnels",
-        "Sites web dynamiques et interactifs",
-        "Plateformes et applications web sur mesure",
-        "Interfaces modernes et mobiles",
-        "Formulaires et fonctions sur mesure",
-        "Connexion aux bases de données",
-        "Intégration de paiements en ligne",
-        "Mise en ligne et configuration du domaine",
-        "Tests et optimisation"
-      ]
-    : [
-        "Professional business websites",
-        "Dynamic and interactive websites",
-        "Custom platforms and web applications",
-        "Modern, mobile-friendly interfaces",
-        "Custom forms and features",
-        "Database integration",
-        "Online payment integration",
-        "Deployment and domain setup",
-        "Testing and optimization"
-      ],
-      },
-      {
-        icon: "headset",
-         title: fr ? "Maintenance et accompagnement" : "Maintenance and support",
-         text: fr
-    ? "J'assure le suivi technique de vos sites web, applications et logiciels afin de préserver leur bon fonctionnement, corriger les anomalies et les faire évoluer selon vos besoins."
-    : "I provide technical support for your websites, applications and software to maintain proper operation, fix issues and help them evolve according to your needs.",
-        details: fr
+      icon: "settings",
+      title: fr ? "Logiciels sur mesure" : "Custom software and applications",
+      text: fr
+        ? "Je conçois des solutions numériques adaptées à vos besoins : logiciels de bureau, applications web et mobiles, plateformes professionnelles et outils de gestion."
+        : "I build digital solutions tailored to your needs: desktop software, web and mobile applications, professional platforms and management tools.",
+      details: fr
         ? [
-        "Correction des bugs et anomalies",
-        "Mises à jour techniques et fonctionnelles",
-        "Surveillance du bon fonctionnement",
-        "Amélioration des performances",
-        "Vérification de la sécurité et des accès",
-        "Sauvegarde et restauration des données",
-        "Assistance technique à distance",
-        "Ajout et amélioration de fonctionnalités",
-        "Conseils et accompagnement selon accord"
-      ]
-    : [
-        "Bug and issue fixing",
-        "Technical and feature updates",
-        "Monitoring proper operation",
-        "Performance improvements",
-        "Security and access checks",
-        "Data backup and recovery",
-        "Remote technical assistance",
-        "Feature additions and improvements",
-        "Guidance and support as agreed"
-      ],
-      },
-      ];
-      }
+            "Logiciels de gestion et de facturation",
+            "Applications web et mobiles",
+            "Logiciels de bureau pour ordinateur",
+            "Plateformes de réservation et de livraison",
+            "Gestion des stocks, ventes et paiements",
+            "Solutions pour artistes et activités musicales",
+            "Conception adaptée à votre activité",
+            "Tests, installation et accompagnement"
+          ]
+        : [
+            "Management and invoicing software",
+            "Web and mobile applications",
+            "Desktop software for computers",
+            "Booking and delivery platforms",
+            "Stock, sales and payment management",
+            "Solutions for artists and music activities",
+            "Solutions tailored to your business",
+            "Testing, installation and support"
+          ],
+    },
+    {
+      icon: "globe",
+      title: fr ? "Sites web et plateformes numériques" : "Websites and digital platforms",
+      text: fr
+        ? "Je réalise des sites web professionnels, des plateformes interactives et des applications web modernes pour présenter votre activité et développer votre présence en ligne."
+        : "I create professional websites, interactive platforms and modern web applications to showcase your business and grow your online presence.",
+      details: fr
+        ? [
+            "Sites vitrines professionnels",
+            "Sites web dynamiques et interactifs",
+            "Plateformes et applications web",
+            "Interfaces adaptées aux téléphones",
+            "Formulaires et options personnalisés",
+            "Connexion aux bases de données",
+            "Intégration de paiements en ligne",
+            "Mise en ligne et configuration du domaine",
+            "Tests et optimisation"
+          ]
+        : [
+            "Professional business websites",
+            "Dynamic and interactive websites",
+            "Digital platforms and web applications",
+            "Mobile-friendly interfaces",
+            "Custom forms and features",
+            "Database integration",
+            "Online payment integration",
+            "Deployment and domain setup",
+            "Testing and optimization"
+          ],
+    },
+    {
+      icon: "sparkles",
+      title: fr ? "Logiciels et applications avec IA" : "AI-powered software and applications",
+      text: fr
+        ? "J'intègre des fonctionnalités d'intelligence artificielle pour rendre vos outils numériques plus intelligents, automatiser certaines tâches et améliorer l'expérience de vos utilisateurs."
+        : "I integrate artificial intelligence features into digital tools to automate tasks, improve workflows and enhance the user experience.",
+      details: fr
+        ? [
+            "Agents et assistants IA",
+            "Assistants conversationnels",
+            "Automatisation de tâches",
+            "Intégration de services d'IA",
+            "Recherche et traitement d'informations",
+            "Fonctionnalités intelligentes adaptées au projet"
+          ]
+        : [
+            "AI agents and assistants",
+            "Conversational assistants",
+            "Task automation",
+            "AI service integration",
+            "Information search and processing",
+            "Smart features tailored to the project"
+          ],
+    },
+    {
+      icon: "headset",
+      title: fr ? "Maintenance et accompagnement" : "Maintenance and support",
+      text: fr
+        ? "J'assure le suivi technique de vos sites web, applications et logiciels afin de préserver leur bon fonctionnement, corriger les anomalies et les faire évoluer selon vos besoins."
+        : "I provide technical support for websites, applications and software to maintain proper operation, fix issues and help them evolve according to your needs.",
+      details: fr
+        ? [
+            "Correction des bugs et anomalies",
+            "Mises à jour techniques et fonctionnelles",
+            "Surveillance du bon fonctionnement",
+            "Amélioration des performances",
+            "Vérification de la sécurité et des accès",
+            "Sauvegarde et restauration des données",
+            "Assistance technique à distance",
+            "Ajout et amélioration de fonctionnalités",
+            "Conseils et accompagnement selon accord"
+          ]
+        : [
+            "Bug and issue fixing",
+            "Technical and feature updates",
+            "Monitoring proper operation",
+            "Performance improvements",
+            "Security and access checks",
+            "Data backup and recovery",
+            "Remote technical assistance",
+            "Feature additions and improvements",
+            "Guidance and support as agreed"
+          ],
+    },
+  ];
+}
 
 function Services() {
   const { lang } = useLanguage();
@@ -808,10 +905,9 @@ function ProjectsPreview() {
 
 function getPrices(fr) {
   return [
-
     {
-      title: fr ? "Site web simple" : "Simple website",
-      subtitle: fr ? "Création sans agent IA" : "Website without AI agent",
+      title: fr ? "Site web professionnel" : "Professional website",
+      subtitle: fr ? "Création de site web sans agent IA" : "Website creation without an AI agent",
       price: "60 000",
       details: fr
         ? [
@@ -831,80 +927,74 @@ function getPrices(fr) {
     {
       title: fr ? "Site web avec agent IA" : "Website with AI agent",
       subtitle: fr ? "Présence numérique intelligente" : "Intelligent digital presence",
-      price: "150 000",
+      price: "100 000",
       details: fr
-  ? [
-      "Site vitrine ou site dynamique",
-      "Agent IA intégré",
-      "Assistant IA pour visiteurs",
-      "Adaptation aux téléphones",
-      "Domaine offert pendant 1 an",
-      "Hébergement inclus"
-    ]
-  : [
-      "Showcase or dynamic website",
-      "Integrated AI agent",
-      "AI visitor assistant",
-      "Mobile-friendly design",
-      "Free domain for 1 year",
-      "Hosting included"
-    ],
-     payment: fr
-  ? "Prix de création et d'hébergement"
-  : "Development and hosting price",
+        ? [
+            "Site vitrine ou site dynamique",
+            "Agent IA intégré",
+            "Assistant IA pour visiteurs",
+            "Adaptation aux téléphones",
+            "Domaine offert pendant 1 an",
+            "Hébergement inclus"
+          ]
+        : [
+            "Showcase or dynamic website",
+            "Integrated AI agent",
+            "AI visitor assistant",
+            "Mobile-friendly design",
+            "Free domain for 1 year",
+            "Hosting included"
+          ],
+      payment: fr
+        ? "Prix de création et d'hébergement"
+        : "Development and hosting price",
     },
-
     {
-      title: fr ? "Logiciel de gestion simple" : "Simple management software",
-      subtitle: fr ? "Gestion et automatisation" : "Management and automation",
+      title: fr ? "Logiciels sur mesure" : "Custom software and applications",
+      subtitle: fr ? "Solutions numériques adaptées à vos besoins" : "Digital solutions tailored to your needs",
       price: "150 000",
       details: fr
         ? [
-            "Gestion des stocks et inventaires",
-            "Gestion de la caisse et des ventes",
-            "Suivi de l'activité",
-            "Solution adaptée à l'entreprise"
+            "Logiciels sur mesure",
+            "Gestion et automatisation",
+            "Fonctionnalités selon le projet",
+            "Solution adaptée à votre activité"
           ]
         : [
-            "Stock and inventory management",
-            "Cash and sales management",,
-            "Business activity tracking",
-            "Solution tailored to the business"
+            "Custom software and applications",
+            "Management and automation",
+            "Features based on project needs",
+            "Solution tailored to your business"
           ],
       payment: fr ? "Prix de création" : "Development price",
     },
     {
-    title: fr ? "Logiciel de gestion avec IA" : "Management software with AI",
-    subtitle: fr
-    ? "Gestion intelligente et automatisation"
-    : "Smart management and automation",
-    price: "200 000",
-     details: fr
-    ? [
-        "Gestion des stocks et inventaires",
-        "Gestion de la caisse et des ventes",
-        "Assistance intelligente par IA",
-        "Automatisation selon les besoins",
-        "Hébergement inclus"
-      ]
-    : [
-        "Stock and inventory management",
-        "Cash and sales management",,
-        "Intelligent AI assistance",
-        "Business automation",,
-        "Hosting included"
-      ],
-    payment: fr
-    ? "Prix de création et d'hébergement"
-    : "Development and hosting price",
+      title: fr ? "Logiciels et applications avec IA" : "AI-powered software and applications",
+      subtitle: fr ? "Solutions intelligentes et automatisation" : "Smart solutions and automation",
+      price: "200 000",
+      details: fr
+        ? [
+            "Logiciel ou application sur mesure",
+            "Intégration de fonctionnalités IA",
+            "Assistance intelligente",
+            "Automatisation selon les besoins",
+            "Configuration adaptée au projet"
+          ]
+        : [
+            "Custom software or application",
+            "AI feature integration",
+            "Intelligent assistance",
+            "Automation tailored to each project",
+            "Project-specific configuration"
+          ],
+      payment: fr ? "Prix de création" : "Development price",
     },
-
     {
-      title: fr ? "Site web + maintenance" : "Website + maintenance",
+      title: fr ? "Maintenance de site web" : "Website maintenance",
       subtitle: fr ? "Suivi technique et assistance" : "Technical support and assistance",
-      price: "100 000",
+      price: "50 000",
       monthly: true,
-      total: "300 000",
+      total: "150 000",
       duration: fr ? "Engagement minimum : 3 mois" : "Minimum commitment: 3 months",
       details: fr
         ? [
@@ -920,37 +1010,36 @@ function getPrices(fr) {
             "Technical assistance"
           ],
       payment: fr
-        ? "Total sur 3 mois : 300 000 FCFA"
-        : "Total for 3 months: 300,000 FCFA",
+        ? "Total sur 3 mois : 150 000 FCFA"
+        : "Total for 3 months: 150,000 FCFA",
     },
     {
-      title: fr ? "Logiciel + maintenance" : "Software + maintenance",
+      title: fr ? "Maintenance de logiciels et applications" : "Software and application maintenance",
       subtitle: fr ? "Suivi technique et accompagnement" : "Technical support and guidance",
-      price: "150 000",
+      price: "250 000",
       monthly: true,
-      total: "600 000",
+      total: "750 000",
       duration: fr ? "Engagement minimum : 3 mois" : "Minimum commitment: 3 months",
       recommended: true,
       details: fr
         ? [
             "Corrections et améliorations",
             "Mises à jour et sécurité",
-            "Assistance prioritaire",
+            "Assistance technique",
             "Suivi technique continu"
           ]
         : [
             "Fixes and improvements",
             "Updates and security",
-            "Priority support",
+            "Technical assistance",
             "Continuous technical monitoring"
           ],
       payment: fr
-        ? "Total sur 3 mois : 450 000 FCFA"
-        : "Total for 3 months: 450,000 FCFA",
+        ? "Total sur 3 mois : 750 000 FCFA"
+        : "Total for 3 months: 750,000 FCFA",
     },
   ];
 }
-
 
 function Pricing() {
   const { lang } = useLanguage();
@@ -996,6 +1085,9 @@ function PricingCards() {
           <span className="icon-circle"><Icon name="layers" /></span>
           <h3>{plan.title}</h3>
           <p className="pricing-subtitle">{plan.subtitle}</p>
+          {plan.duration && (
+            <p className="pricing-duration">{plan.duration}</p>
+          )}
           {plan.domainIncluded && (
            <div className="domain-badge">
          <span className="domain-icon">
