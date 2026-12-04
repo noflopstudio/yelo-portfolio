@@ -475,6 +475,7 @@ function Home() {
 
       <ServicesPreview />
       <ProjectsPreview />
+      <BookingPreview />
       <PricingPreview />
       <ContactPreview />
     </>
@@ -902,6 +903,57 @@ function ProjectsPreview() {
 }
 
 
+
+
+function BookingPreview() {
+  const { lang } = useLanguage();
+  const fr = lang === "fr";
+
+  return (
+    <section className="booking-cta-section">
+      <div className="container">
+        <div className="booking-cta">
+          <div className="booking-cta-content">
+            <span className="booking-cta-eyebrow">
+              {fr ? "PARLONS DE VOTRE PROJET" : "LET'S TALK ABOUT YOUR PROJECT"}
+            </span>
+            <h2>
+              {fr ? "Vous avez un projet en tête ?" : "Have a project in mind?"}
+            </h2>
+            <p>
+              {fr
+                ? "Discutons de votre idée et voyons ensemble comment lui donner vie."
+                : "Let's discuss your idea and find the best way to bring it to life."}
+            </p>
+            <a
+              className="btn btn-primary booking-cta-button"
+              href="https://rendezvous.yelojoeldeveloppeurfull-stackfreelance.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {fr ? "Prendre rendez-vous" : "Book an appointment"}
+              <Icon name="arrow" size={18} />
+            </a>
+            <span className="booking-cta-note">
+              {fr
+                ? "Choisissez votre créneau directement en ligne."
+                : "Choose your time slot directly online."}
+            </span>
+          </div>
+          <div className="booking-cta-decoration" aria-hidden="true">
+            <div className="booking-calendar">
+              <Icon name="clock" size={38} />
+              <strong>{fr ? "À votre rythme" : "On your schedule"}</strong>
+              <span>
+                {fr ? "Un rendez-vous, une idée, un projet." : "One meeting, one idea, one project."}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 function getPrices(fr) {
   return [
